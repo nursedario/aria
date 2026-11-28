@@ -1,4 +1,4 @@
-const CACHE='fragments-20261128-smalltalk-v1';
+const CACHE='fragments-aria-navy-cards-v1';
 const CORE=['./index.html','./library.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fragments-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

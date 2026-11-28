@@ -11,8 +11,8 @@
 <meta name="application-name" content="Aria">
 <meta name="description" content="English in Fragments: speaking and writing reps toward a real C1.">
 <meta name="theme-color" content="#F2F7FB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#071725" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest?v=20261126b">
+<meta name="theme-color" content="#15263e" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest?v=navy-1">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261126b">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261126b">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261126b">
@@ -423,6 +423,15 @@ main.wrap .room{gap:clamp(20px,5vw,33px)}
 .shadow-sets .chip[aria-pressed="true"]{background:var(--pen-wash);border-color:var(--pen);color:var(--pen)}
 @media(max-width:380px){.next-practice{gap:8px;padding:12px}.next-practice .btn{padding-inline:10px}.next-practice .btn,.next-practice .hint{font-size:12px}}
 
+/* Shared lighter navy surfaces; keep the Library’s system light mode. */
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#15263e;--sheet:#213953;--dock:#192f4a;--rule:#425b77;--ink:#f2f7ff;--ink-2:#c2d3e6;--ink-3:#afc3da;--pen:#acd8ff;--pen-wash:#335780;--on-pen:#10243b}
+}
+:root[data-theme="dark"]{--paper:#15263e;--sheet:#213953;--dock:#192f4a;--rule:#425b77;--ink:#f2f7ff;--ink-2:#c2d3e6;--ink-3:#afc3da;--pen:#acd8ff;--pen-wash:#335780;--on-pen:#10243b}
+.library-meta{display:grid;justify-items:end;gap:7px}
+.library-home{border-radius:999px;background:var(--pen-wash);color:var(--pen);min-height:38px;display:inline-flex;align-items:center;padding:6px 12px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.speak-card{background:color-mix(in srgb,var(--sheet) 82%,var(--room-tint) 18%)}
+.speak-card:nth-child(1){--room-tint:#69aafd}.speak-card:nth-child(2){--room-tint:#a88ced}.speak-card:nth-child(3){--room-tint:#e2a779}.speak-card:nth-child(4){--room-tint:#68c7be}
 </style>
 </head>
 <body>
@@ -430,7 +439,7 @@ main.wrap .room{gap:clamp(20px,5vw,33px)}
   <div class="top-in">
     <div class="brand">
       <div class="brand-name"><a class="wordmark" href="#today" aria-label="Aria home">Aria</a><p class="brand-sub">English in Fragments</p></div>
-      <span class="status" id="status">Loading</span>
+      <div class="library-meta"><a class="library-home" href="./index.html">← Small Talk</a><span class="status" id="status">Loading</span></div>
     </div>
   </div>
 </header>
@@ -1425,6 +1434,6 @@ setStatus();
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
-<a href="./index.html" style="position:fixed;z-index:30;right:12px;top:calc(8px + env(safe-area-inset-top,0px));background:#0b3554;color:white;border:1px solid #5588a5;border-radius:99px;padding:8px 14px;text-decoration:none;font:600 12px system-ui">← Small Talk</a>
+
 </body>
 </html>
